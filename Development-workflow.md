@@ -1,6 +1,8 @@
+All the following commands should be run in the *root* of the repository, where the docker-compose.yml-file is.
+
 ## Starting development:
 
-- `docker-compose up -d` or `docker-compose up` to run either in detached mode or not.
+- `docker-compose up -d` or `docker-compose up` to run either in detached mode or not. See [[explanation-section|Workflow-Explanations]] for the differences.
 
 ## Changing a node-service without adding new dependencies to package.json:
 
