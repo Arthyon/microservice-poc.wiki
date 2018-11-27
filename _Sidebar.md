@@ -3,9 +3,9 @@
 
 # Development
 - [[Development workflow|Development-workflow]]
+- [[Debugging|Debugging]]
 - [[Setting up a new service|Setting-up-a-new-service]]
 - [[Troubleshooting|Troubleshooting]]
-- [[Debugging|Debugging]]
 
 # Deploy
 - [[Deploying|Deploying]]
