@@ -1,5 +1,5 @@
 
-This section contains explanations for the commands presented above.
+This section contains explanations for the commands presented in the developer workflow.
 
 # Starting development
 
