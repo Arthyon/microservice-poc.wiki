@@ -1,5 +1,6 @@
 # Getting started
 - [[Setting up your environment|Setting-up-your-environment]]
+- [[Architecture overview|Architecture-overview]]
 
 # Development
 - [[Development workflow|Development-workflow]]
