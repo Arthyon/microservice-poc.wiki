@@ -15,6 +15,13 @@ Optional extensions (install from inside the editor):
 - `C#` will give proper intellisense for the .Net-projects
 - `Docker` provides syntax highlighting to Dockerfiles
 
+Since we're using a non-standard naming for development dockerfiles, you can add this to the user settings to still get syntax highlighting:
+`
+ "files.associations": {
+    "Dockerfile-dev": "dockerfile"
+  }
+`
+
 ## Docker
 
 Follow the [official guide](https://docs.docker.com/install/).
