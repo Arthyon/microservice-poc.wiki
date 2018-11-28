@@ -8,3 +8,6 @@ For production: https://nodesource.com/blog/8-protips-to-start-killing-it-when-d
 
 Kubernetes+Azure Devops
 https://medium.com/@marcodesanctis2/a-build-and-release-pipeline-in-vsts-for-docker-and-azure-kubernetes-service-aks-41efc9a0c5c4
+
+Kubernetes .Net
+https://docs.microsoft.com/en-us/azure/aks/tutorial-kubernetes-deploy-application
