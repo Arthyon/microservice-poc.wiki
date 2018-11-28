@@ -11,3 +11,6 @@ https://medium.com/@marcodesanctis2/a-build-and-release-pipeline-in-vsts-for-doc
 
 Kubernetes .Net
 https://docs.microsoft.com/en-us/azure/aks/tutorial-kubernetes-deploy-application
+
+Api Management with Kubernetes
+http://fizzylogic.nl/2017/06/16/how-to-connect-azure-api-management-to-your-kubernetes-cluster/
