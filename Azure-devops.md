@@ -15,6 +15,12 @@ There are numerous pipelines to choose from [[here|https://aka.ms/tfbuild]], but
 
 ...
 
+## Defining artifacts
+...
+
+**Note**: It is also possible to create the Azure Container Registry connection as a Docker Hub-connection using the admin password (possible to enable in the Azure portal), but this will make the release pipeline unable to trigger builds automatically and impossible to get a list of image versions to deploy. Not recommended, but a possible gotcha when setting up.
+
+
 # Setup
 ...
 
