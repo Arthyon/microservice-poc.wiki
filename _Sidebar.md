@@ -5,7 +5,7 @@
 
 # Development
 - [[Development workflow|Development-workflow]]
-- _TODO [[Debugging|Debugging]]_
+- [[Debugging|Debugging]]
 - [[Testing|Testing]]
 - _TODO [[Setting up a new service|Setting-up-a-new-service]]_
 - [[Troubleshooting|Troubleshooting]]
