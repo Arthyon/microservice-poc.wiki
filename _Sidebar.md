@@ -13,7 +13,9 @@
 - [[Troubleshooting|Troubleshooting]]
 
 # Deploy
-- _TODO [[Deploying|Deploying]]_
+- [[Overview]]
+- [[Azure DevOps|Azure-devops]]
+- [[Kubernetes]]
 
 # Deep dive
 - [[Workflow explanations|Workflow-Explanations]]
