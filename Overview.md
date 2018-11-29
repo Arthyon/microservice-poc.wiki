@@ -1,21 +1,25 @@
+The main idea is to enable developers to deploy each microservice separately without any downtime. 
+The working theory is that if we are able to deploy small services separately, it will increase our confidence (bugs can only affect a small part of the environment), TTM (no giant releases every other week) and flexibility (easier to create new services than add them to a monolith).
 
+This means that we at least need:
+- Separate build pipelines for each service
+- An easy way to figure out which code is in each release and environment
+- Easy to roll back to a previous version
 
-`docker-compose -f docker-compose.yml up` to not use override.
+We ended up using Azure DevOps for build/release management, Azure Container Registry to store our released Docker images and Kubernetes as our container orchestrator.
 
-Docker node best practices: https://github.com/nodejs/docker-node/blob/master/docs/BestPractices.md
+## Separate build pipelines for each service
 
-For production: https://nodesource.com/blog/8-protips-to-start-killing-it-when-dockerizing-node-js/
+Since we have ended up using a monorepo, it is not possible to automatically detect which service was changed on each commit. We have opted for a manual trigger for each service.
+If a service has been updated, the developer can trigger a new release of that specific service in the DevOps dashboard. Each service uses the same pipeline (defined in `Infrastructure/pipelines/azure-pipelines.service.yml`), and injects service-specific values using build variables.
 
-Kubernetes+Azure Devops
-https://medium.com/@marcodesanctis2/a-build-and-release-pipeline-in-vsts-for-docker-and-azure-kubernetes-service-aks-41efc9a0c5c4
+Kubernetes is smart enough to only apply changes if something has changed, we are only using **one** release pipeline. We have set up all services as artifacts for the release, and an automatic trigger to deploy new builds to the preprod-environment. This means that a triggered build will automatically deploy that service to preprod. 
+This does not happen for the Kubernetes-configuration itself, which has its own build pipeline called provisioning. That was necessary to make the configuration available to the release pipeline.
 
-Kubernetes .Net
-https://docs.microsoft.com/en-us/azure/aks/tutorial-kubernetes-deploy-application
+# Which code is running where?
 
-Api Management with Kubernetes
-http://fizzylogic.nl/2017/06/16/how-to-connect-azure-api-management-to-your-kubernetes-cluster/
+This is not a finished thought yet, but for now we have solved this by labeling the deployments in Kubernetes with the docker image-tag currently running. The image tag of the docker-image is the build number from Azure DevOps, which is the date + a revision number if multiple builds happen the same day.
+To make it easier to browse the source at that specific point, we also want to create a tag in the repository for each release, possibly on the form `<servicename>:<buildnumber>`. See #2 for more information.
 
-# Kubernetes
-Must create namespace equal to release stage before running. (Because of azure devops attempting to upload secret before running yml where namespace is defined).
-
-`kubectl create namespace <namespace name>` for each environment. Namespace must be lowercase
+# Rolling back
+This is not fully fleshed out either, but I guess Kubernetes has some way to roll back to an earlier deployment. If not, we can trigger a build using older images from Azure Container Registry. 
