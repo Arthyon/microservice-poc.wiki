@@ -1,16 +1,6 @@
-Page for frequently asked questions and concerns that must be addressed.
+Since this is a Proof of Concept, eventually issues will appear that needs to be addressed before microservices is a viable approach for new services.
 
-## How do we solve code sharing between services using this model?
+Such issues should be created as a Github Issue and tagged  with `question`. It should also be tagged with either `dev` or `ops`, depending on which part of DevOps it concerns.
 
-...
-
-## Is it okay to use docker-compose for development and Kubernetes in prod?
-This means that we have to maintain two infrastructure-configurations (docker-compose.yml and kubernetes.yml). Test moving dev env to minikube instead.
-
-## What is the hotfix-strategy?
-If we're using master to build a container and deploy the same container version to multiple environments, how will we do hotfixing?
-
-## Do we need pm2 when Kubernetes can reload failing apps and scale automatically?
-
-...
+[Current list of questions and concerns](https://github.com/Arthyon/microservice-poc/issues?q=is%3Aissue+is%3Aopen+label%3Aquestion)
 
