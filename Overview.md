@@ -18,8 +18,8 @@ This does not happen for the Kubernetes-configuration itself, which has its own 
 
 # Which code is running where?
 
-This is not a finished thought yet, but for now we have solved this by labeling the deployments in Kubernetes with the docker image-tag currently running. The image tag of the docker-image is the build number from Azure DevOps, which is the date + a revision number if multiple builds happen the same day.
-To make it easier to browse the source at that specific point, we also want to create a tag in the repository for each release, possibly on the form `<servicename>:<buildnumber>`. See #2 for more information.
+For now we have solved this by labeling the deployments in Kubernetes with the docker image-tag currently running. The image tag of the docker-image is the build number from Azure DevOps, which is the date + a revision number if multiple builds happen the same day.
+To make it easier to browse the source at that specific point, each build tags the source commit after completion with the service and buildnumber. Each time a release is created, a github release is also created linking back to the triggering release. 
 
 # Rolling back
 This is not fully fleshed out either, but I guess Kubernetes has some way to roll back to an earlier deployment. If not, we can trigger a build using older images from Azure Container Registry. 
