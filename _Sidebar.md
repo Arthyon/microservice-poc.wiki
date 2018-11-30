@@ -16,6 +16,7 @@
 - [[Overview]]
 - [[Azure DevOps|Azure-devops]]
 - [[Kubernetes]]
+- [[Setting up deployment for a new service|Setting-up-deployment-for-a-new-service]]
 
 # Deep dive
 - [[Workflow explanations|Workflow-Explanations]]
