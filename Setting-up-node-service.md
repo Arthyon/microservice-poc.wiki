@@ -14,6 +14,8 @@ Create a new stage to test the build.
 Finally, create a stage to act as the released image.
 Copy the built files and the restored production modules. Then run a task from package.json, or another task (like pm2 start).
 
+TODO: We should check out [these best practices](https://github.com/nodejs/docker-node/blob/master/docs/BestPractices.md) to see if our chosen image (pm2) is compliant. It is at least handling kernel signals correctly for us.
+
 # Development image
 
 Start with the same image as the production stage uses, copy only settings-files (like yarn.lock, package.json, tsconfig.json) and run a yarn/npm restore.
