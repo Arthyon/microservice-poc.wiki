@@ -7,7 +7,7 @@
 - [[Development workflow|Development-workflow]]
 - [[Debugging|Debugging]]
 - [[Testing|Testing]]
-- Setting up a new service
+- [[Setting up a new service|Setting-up-a-new-service]]
     - [[Node|Setting-up-node-service]]
     - [[.Net|Setting-up-net-service]]
 - [[Troubleshooting|Troubleshooting]]
