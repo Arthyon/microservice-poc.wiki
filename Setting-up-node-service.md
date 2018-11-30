@@ -21,7 +21,11 @@ Start with the same image as the production stage uses, copy only settings-files
 Set NODE_ENV to development and run a package.json-task that builds and starts the server. Remember to run node with `--inspect=0.0.0.0:9229` to enable debugging from outside the container.
 
 # Docker Compose 
-In the `docker-compose.override.yml`-file, the only special thing to watch out for is to expose the debug port 9229 from the container to a port on localhost. If there are more than one node-service, you must bind to different ports for each service.
+In the `docker-compose.override.yml`-file, we need to set up two things:
+
+Expose the debug port 9229 from the container to a port on localhost. If there are more than one node-service, you must bind to different ports for each service.
+
+Mount the local service directory into the directory inside the docker-container. This enables us to skip rebuilding the image every time our code changes.
 
 # launch.json
 
