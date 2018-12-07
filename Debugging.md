@@ -4,7 +4,7 @@ In VSCode, the launch.json in this repository is set up correctly, so debugging 
 
 - Start the environment (`docker-compose up`)
 - In the Debug-view in VSCode, choose the service you want to debug.
-- If it's a .Net-service, choose the process from the process picker that executes <servicename>.dll
+- If it's a .Net-service, choose the process from the process picker that executes `<servicename>.dll`
 
 # General debugging
 
