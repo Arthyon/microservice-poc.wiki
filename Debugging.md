@@ -21,7 +21,7 @@ All node-services should expose port 9229 out of the container in development an
 
 In this PoC, the inspect-flag is set in `pm2.json` as node_args, leveraging pm2-functionality to set up debugging internally.
 
-In our `docker.compose.override.yml`-file, we should map the container port 9229 to a port on our local machine. Each node-service should be mapped to a unique port. This port is the port specified in `launch.json` when VSCode is connecting to the service, NOT the container port 9229.
+In our `docker.compose.override.yml`-file, we should map the container port 9229 to a port on our local machine. Each node-service should be mapped to a unique port. This port is the port specified in `launch.json` and is the one in use when VSCode is connecting to the service, NOT the container port 9229.
 
 **Note**: In the PoC, service1 has mapped the container port 9229 to the same port on localhost. All additional services  should map to something else both in `docker-compose.override.yml` and in `launch.json`.
 
