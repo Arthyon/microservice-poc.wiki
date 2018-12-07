@@ -21,13 +21,13 @@ Lastly, there is a build pipeline that builds all the images (using docker-compo
 
 There is only one release pipeline. All artifacts from our build pipelines feed into that release and are used to fill the `kubernetes.yml`-file with the correct data. Effectively, we are only using that file in the final stage of the deploy.
 
-We are creating a working Kubernetes-config in the task `Replace tokens in Kubernetes config`, which gets the built image names from environment-variables. Then we apply the file to the Kubernetes cluster defined using a Service connection defined in the project. Kubernetes will figure out what parts of the file has changed, and only deploy the relevant parts.
+We are creating a working Kubernetes-config in the task `Replace tokens in Kubernetes config`, which gets the built image names from environment-variables. Then we apply the file to the Kubernetes cluster defined using a Service connection defined in the Azure DevOps environment. Kubernetes will figure out what parts of the file has changed, and only deploy the relevant parts.
 
 ## Defining artifacts
 
 We must define which build artifacts that should be taken into account during the release. If a new service is introduced and updated in `kubernetes.yml`, the deploy will fail if the artifact is not defined. That is because the correct environment variable containing the image name is not present, and the variable substitution will fail.
 
-Each artifact will be added using the Azure Container Repository-type. This makes it possible to trigger manual deploys by choosing the version of each service and set up deployment triggers that releases automatically when a service is built.
+Each input artifact in the release pipeline is added using the artifact type `Azure Container Repository`. This makes it possible to set up deployment triggers that releases a new version automatically when a service is built. Then we can trigger a build of a specific service version manually to release.
 
 **Note**: It is also possible to create the Azure Container Registry connection as a Docker Hub-connection using the admin password (possible to enable in the Azure portal), but this will make the release pipeline unable to trigger builds automatically and impossible to get a list of image versions to deploy. Not recommended, but a possible gotcha when setting up.
 
