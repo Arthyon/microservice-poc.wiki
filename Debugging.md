@@ -9,7 +9,7 @@ In VSCode, the launch.json in this repository is set up correctly, so debugging 
 # General debugging
 
 In general, some things need to be set up correctly for debugging to work.
-- The debugger must be able to attach to a running service. We do not want to start using the debugger because of difficulties setting up the rest of the environment.
+- The debugger must be able to attach to a running service. We do not want to launch a single service using the debugger as it becomes difficult to set up the rest of the environment.
 - The debugger must receive instructions for how the application in the container is mapped to source code on the local computer.
 
 # Debugging node
