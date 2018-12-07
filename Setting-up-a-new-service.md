@@ -27,7 +27,7 @@ If you need to expose a port out of the container, you can use the ports-list to
 
 will make port 80 inside the container reachable on http://localhost:5000/.
 
-All development-specific settings are set in `docker-compose.override.yml`, for example exposing the node debug port (9229) or overriding the dockerfile.
+All development-specific settings are set in `docker-compose.override.yml`, for example exposing the node debug port (9229) or specifying which dockerfile to use.
 
 # Gateway
 The gateway must be made aware of the new service. Add an entry to `gateway/routes/ocelot.routes.json`.
