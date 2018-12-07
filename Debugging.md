@@ -44,6 +44,6 @@ In `launch.json` we use the property `sourceFileMap` to map the container file s
 ## Attaching to .net-process in container
 To attach the debugger, we run the debugger using `docker exec -i <containername> /vsdbg/vsdbg`. This launches the debugger we installed in the development image, and we are presented with a list of all processes _running in the container_ to attach to. We want to attach to the process running our code, which usually references the servicename in the built dll. We are using docker-compose to set a container name, using the property `container_name` in `docker-compose.yml`. Without that setting, the container name would be randomly generated on each startup, and we would have to modify launch.json each time we wanted to debug.
 
-To realize the command above, we use the `pipeTransport`-property in `launch.json` to build it.
+To realize the command above, we use the `pipeTransport`-property in `launch.json`.
 
 
