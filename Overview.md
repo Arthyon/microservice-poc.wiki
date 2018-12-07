@@ -1,5 +1,5 @@
 The main idea is to enable developers to deploy each microservice separately without any downtime. 
-The working theory is that if we are able to deploy small services separately, it will increase our confidence (bugs can only affect a small part of the environment), TTM (no giant releases every other week) and flexibility (easier to create new services than add them to a monolith).
+The working theory is that if we are able to deploy small services separately, it will increase our confidence (bugs can only affect a small part of the environment), TTM (no giant releases every other week) and flexibility (easier to create new services than adding them to a monolith).
 
 This means that we at least need:
 - Separate build pipelines for each service
