@@ -34,3 +34,8 @@ When Docker and Kubernetes starts, it should be up and running. If the volume mo
 - Add the new service
 - `docker build <path-to-dockerfile> -t microservices/<servicename>`
 - `helm upgrade <deployment name> -f Infrastructure/kubernetes/charts/default/values.dev.yaml -f Infrastructure/kubernetes/charts/default/local.yaml ./Infrastructure/kubernetes/charts/default/`
+
+## Accessing the Kubernetes Dashboard
+
+- Run `kubectl proxy` in a new terminal
+- Visit `http://localhost:8001/api/v1/namespaces/kube-system/services/kubernetes-dashboard/proxy/`
