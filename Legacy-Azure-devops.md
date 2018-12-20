@@ -1,6 +1,6 @@
 We are using Azure DevOps for build and release-management.
 
-As noted in the [[Overview]], we have one build pipeline for each service, and one for the Kubernetes provisioning configuration.
+As noted in the [[Legacy-Overview]], we have one build pipeline for each service, and one for the Kubernetes provisioning configuration.
 There is also one for the CI-part, which runs on each commit to master and builds all the services and runs tests.
 
 # Build
