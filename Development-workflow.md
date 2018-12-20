@@ -6,6 +6,7 @@ Make sure your volume is correctly mounted. On Windows you will most likely need
 
 When Docker and Kubernetes starts, it should be up and running. If the volume mounting crashed (check using `kubectl get pods` and look for failed statuses), run `kubectl delete pods --all` and Kubernetes will recreate and restart all pods.
 
+You should be able to access the services on `http://localhost:30010` (or the port specified in `values.dev.yaml` under `ingress.nodePort`).
 
 ## Changing a node-service without adding new dependencies to package.json:
 
