@@ -1,7 +1,7 @@
 There are som things that need to be set up regardless of the technology used.
 This is outlined here. 
 
-For specifics about a technology, check out the [[Node|Setting-up-node-service]] or [[.Net|Setting-up-net-service]] sections.
+For specifics about a technology, check out the [[Node|Legacy-Setting-up-node-service]] or [[.Net|Legacy-Setting-up-net-service]] sections.
 
 ## Docker
 Each service needs two dockerfiles. The one named `Dockerfile` should contain the production build, utilizing [Multi-stage builds](https://docs.docker.com/develop/develop-images/multistage-build/) to create lean production images.
