@@ -16,6 +16,7 @@
 - [[Overview]]
 - [[Azure DevOps|Azure-devops]]
 - [[Kubernetes]]
+- [[Azure Api Management|Azure-Api-Management]]
 - [[Setting up deployment for a new service|Setting-up-deployment-for-a-new-service]]
 - [[Setting up a new environment|Setting-up-a-new-environment]]
 
