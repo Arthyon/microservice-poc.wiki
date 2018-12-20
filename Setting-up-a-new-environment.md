@@ -13,3 +13,7 @@ The stage should most likely be run after another stage, and possibly with some 
 You want to remove the task that creates a github release if you cloned the preprod-stage. We should not create new releases for each environment.
 
 Some services need environment variables. Go to the Variables-tab. You will see that a copy of all variables have been created with the correct scope. Change the values to match your environment.
+
+# Azure Api Management Service
+
+TODO: https://github.com/Azure/azure-api-management-devops-example
