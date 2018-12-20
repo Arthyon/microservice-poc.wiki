@@ -1,3 +1,5 @@
+All commands are run from the root of the repository. For explanations of the various commands used in the workflow, see [[Workflow Explanations|Workflow-Explanations]]
+
 ## Starting development:
 
 Make sure your volume is correctly mounted. On Windows you will most likely need to check out [[Issues with volume mounting|Troubleshooting]] after every restart.
