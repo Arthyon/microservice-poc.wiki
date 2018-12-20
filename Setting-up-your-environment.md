@@ -58,4 +58,42 @@ Open a new terminal and run these commands:
 - `helm`
 
 If all commands are recognized you're good to go.
+
+# Initialization
+
+To complete the setup, a few additional steps must be completed. We need to:
+
+1. Set up connection to Kubernetes
+2. Initialize Helm in your local Kubernetes installation
+3. Mount your local disk into Kubernetes
+4. Build all services so they are available for deploy
+5. Deploy the containers to Kubernetes
+
+## Connect to Kubernetes
+Run `kubectl config view` to get a list of contexts (i.e. known Kubernetes clusters). You should see an entry called `current-context`. If this is not set to your local cluster, run `kubectl config use-context <clustername>`. 
+
+## Initialize Helm in local cluster
+Run `helm init` to prepare your cluster for deployments.
+
+## Mount local disk
+We need to mount a local disk into Kubernetes. For Kubernetes in Docker for windows, it is already done when you shared your drive with Docker. It is mounted on the path `/host_mnt/<drive letter>`.
+
+We need to tell Kubernetes about this path, so create a file named `local.yaml` in `Infrastructure/kubernetes/charts/default/` with this content:
+
+`mountBasePath: <mount path to repository>`
+
+An example using Docker for Windows could be:
+`mountBasePath: /host_mnt/c/Source/microservice-poc/` for a project in `C:\Source\microservice-poc`
+
+## Build all services
+In the root directory run `docker build <path-to-dockerfile> -t microservices/<servicename>` for each service to build the images.
+Note: The name specified by -t must match the image name in the file `Infrastructure/kubernetes/charts/default/values.dev.yaml`. 
+
+## Deploy to local Kubernetes
+Run `helm install -f Infrastructure/kubernetes/charts/default/values.dev.yaml -f Infrastructure/kubernetes/charts/default/local.yaml ./Infrastructure/kubernetes/charts/default/`
+
+You will get a deployment name for this deploy. Make note of this, as it will be used during development. You can also get it by running `helm list` to get a list of all deploys.
+
+# Next steps
 Refer to the section [[Development workflow|Development-workflow]] to start developing or [[Architecture overview|Architecture-overview]] for a description of the architecture.
+
