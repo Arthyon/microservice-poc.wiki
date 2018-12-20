@@ -1,3 +1,5 @@
+This is the documentation when we used `docker-compose` for local development and Ocelot as the application gateway.
+
 # Getting started
 - [[Setting up your environment|Legacy-Setting-up-your-environment]]
 
