@@ -33,4 +33,4 @@ This PoC uses volume mounting while developing to reduce the need for image rebu
 
 # Test setup
 Open a terminal and run `docker`. If this prints a list of commands, you're good to go. 
-Refer to the section [[Development workflow|Development-workflow]] to start developing or [[Architecture overview|Architecture-overview]] for a description of the architecture.
+Refer to the section [[Development workflow|Legacy-Development-workflow]] to start developing or [[Legacy-Architecture overview|Architecture-overview]] for a description of the architecture.
