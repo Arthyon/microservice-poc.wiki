@@ -11,7 +11,7 @@ You should be able to access the services on `http://localhost:30010` (or the po
 ## Changing a node-service without adding new dependencies to package.json:
 
 - Make your changes
-- `kubectl delete pod <servicename>`
+- `kubectl delete pod -l app=<servicename>`
 
 ## Changing a node-service that adds a new dependency
 
