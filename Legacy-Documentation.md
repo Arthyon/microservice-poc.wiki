@@ -1,4 +1,5 @@
-This is the documentation when we used `docker-compose` for local development and Ocelot as the application gateway.
+This is the documentation when we used `docker-compose` for local development and Ocelot as the application gateway. 
+> [Browse repository at that point in time](https://github.com/Arthyon/microservice-poc/tree/ebfb446b636930a8eec584e20cd4026fa56a7ead).
 
 # Getting started
 - [[Setting up your environment|Legacy-Setting-up-your-environment]]
