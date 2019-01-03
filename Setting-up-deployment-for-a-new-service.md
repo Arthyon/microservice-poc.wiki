@@ -38,7 +38,9 @@ The container image is on the form `{registryName}/{serviceName}:{buildnumber}`.
 
 ## Publishing Api to Api Management
 There is a special Task group that publishes api specifications during the deploy.
-Go to `Task groups` in the side menu and edit the group named `Publish Api Specifications`. Right click and clone one of the existing entries. This is a powershell script (Can be found in `Infrastructure/apim`) that will interact with Azure Api Management Service.
+Go to `Task groups` in the side menu and edit the group named `Publish Api Specifications`. 
+
+Right click and clone one of the existing entries. This is a powershell script (Can be found in `Infrastructure/apim`) that will interact with Azure Api Management Service.
 
 Change the Display name of the task to reflect the new service's name. Click `...` next to Script Arguments and change these properties:
 
