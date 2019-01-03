@@ -37,3 +37,7 @@ A launch-configuration must be added for the service of type `coreclr`. Start ou
 `sourceFileMap` must be changed to point to the physical path on disk.
 
 Right now, a new ps1-script must be created pr. service. See [Issue #10](https://github.com/Arthyon/microservice-poc/issues/10) for updates on this.
+
+# Api Definition
+
+.Net has many great tools to autogenerate openapi-specifications based on the api. You could leverage these tools to create and maintain the api definition.
