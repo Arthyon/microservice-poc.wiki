@@ -14,8 +14,8 @@ The easiest way to do this is to clone an existing pipeline by selecting one, th
 ## Connecting build to release
 - Wait for the first build to complete so the Container registry is updated with the new image
 - Edit the release pipeline and `+ Add` a new artifact.
-- Choose `Azure Container Repository` and choose the available Service connection
-- Choose the correct image from the `Repository`-field
+- Choose `Build` and choose the new build pipeline
+- Set Default version to `Latest`
 - Note the value in `Source alias`, it is important later
 - `Add`
 
@@ -35,3 +35,17 @@ The version-label is fetched from an environment variable during the deployment,
 **NOTE:** This will most likely use double underscore because the source alias contains an underscore.
 
 The container image is on the form `{registryName}/{serviceName}:{buildnumber}`. registryName is common for all images, so this can stay as it is. `serviceName` is the variable from the build pipeline. Buildnumber is the variable from the previous paragraph.
+
+## Publishing Api to Api Management
+There is a special Task group that publishes api specifications during the deploy.
+Go to `Task groups` in the side menu and edit the group named `Publish Api Specifications`. Right click and clone one of the existing entries. This is a powershell script (Can be found in `Infrastructure/apim`) that will interact with Azure Api Management Service.
+
+Change the Display name of the task to reflect the new service's name. Click `...` next to Script Arguments and change these properties:
+
+- `apiName`: The display name of the api in Azure Management Services
+- `apiId`: A unique identifier, could be service name separated by dashes
+- `buildNumber`: Is on the form `$(Release.Artifacts.<source alias>.BuildNumber)`
+- `apiSuffix`: Same as path chosen in the Ingress during initial service setup (without the first / )
+- `swaggerFilePath`: Path to the swagger artifact, on the form `$(System.ArtifactsDirectory)/<source alias>/specification/api.swagger.json`
+
+Save the Task group.
