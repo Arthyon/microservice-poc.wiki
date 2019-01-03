@@ -6,7 +6,7 @@ This means that we at least need:
 - An easy way to figure out which code is in each release and environment
 - Easy to roll back to a previous version
 
-We ended up using Azure DevOps for build/release management, Azure Container Registry to store our released Docker images and Kubernetes as our container orchestrator.
+We ended up using Azure DevOps for build/release management, Azure Container Registry to store our released Docker images, Kubernetes as our container orchestrator and Azure Api Management Service as the public facade.
 
 ## Separate build pipelines for each service
 
