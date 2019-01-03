@@ -2,7 +2,7 @@ We are using Azure Api Management as a front for our Kubernetes cluster. Each se
 
 A special Api should be added to enable passing through most requests to our monolith.
 
-# Pass through
+# Pass through Api
 
 The pass through Api should have one operation pr. verb, and the route should be `/*`. This will make it match everything not matched by any other services and route correctly through to the old monolith.
 
