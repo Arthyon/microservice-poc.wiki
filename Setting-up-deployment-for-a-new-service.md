@@ -44,7 +44,7 @@ Right click and clone one of the existing entries. This is a powershell script (
 
 Change the Display name of the task to reflect the new service's name. Click `...` next to Script Arguments and change these properties:
 
-- `apiName`: The display name of the api in Azure Management Services
+- `apiName`: The display name of the api in Azure Management Services. MUST be wrapped in quotation marks if it contains spaces
 - `apiId`: A unique identifier, could be service name separated by dashes
 - `buildNumber`: Is on the form `$(Release.Artifacts.<source alias>.BuildNumber)`
 - `apiSuffix`: Same as path chosen in the Ingress during initial service setup (without the first / )
