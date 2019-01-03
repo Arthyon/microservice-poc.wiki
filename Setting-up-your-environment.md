@@ -43,8 +43,9 @@ Optional extensions (install from inside the editor):
 - `C#` will give proper intellisense for the .Net-projects
 - `Docker` provides syntax highlighting to Dockerfiles
 - `Kubernetes` provides syntax highlighting to kubernetes yaml-files
+- `Swagger Viewer` makes it easy to preview changes to the open api specification files
 
-Since we're using a non-standard naming for cloud dockerfiles, you can add this to the user settings to still get syntax highlighting:
+Since we're using a non-standard naming for cloud dockerfiles, this snippet is added to the workspace settings to get syntax highlighting:
 `
  "files.associations": {
     "Dockerfile-cloud": "dockerfile"
