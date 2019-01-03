@@ -8,11 +8,11 @@ The Build configurations are specified in yml-format and checked into the reposi
 
 There are numerous pipelines to choose from [[here|https://aka.ms/tfbuild]], but we have mostly used the docker pipelines, as Docker itself is a build environment.
 
-Our build pipeline is used to build the image using the Dockerfile, logging in to our private Azure Container Registry and pushing a new version of the image.
+Our build pipeline is used to build the image using the Dockerfile, logging in to our private Azure Container Registry and pushing a new version of the image. It will also publish the OpenApi specification as a build artifact.
 
 Since we are working in a monorepo, this must be a manual trigger as we cannot know which service was updated for each commit.
 
-The Kubernetes-config has its own build pipeline, called provisioning. We need access to the config for each deploy, so the only job for this pipeline is to make the Helm-chart available as an artifact.
+The Kubernetes-config has its own build pipeline, called provisioning. We need access to the config for each deploy, so the only job for this pipeline is to make the Helm-chart and some utility scripts available as artifacts.
 
 # Release
 
@@ -24,10 +24,7 @@ We are replacing tokens in `values.cloud.yaml` with environment variables in the
 
 We must define which build artifacts that should be taken into account during the release. If a new service is introduced and updated in the Helm chart, the deploy will fail if the artifact is not defined. That is because the correct environment variable containing the image name is not present, and the variable substitution will fail.
 
-Each input artifact in the release pipeline is added using the artifact type `Azure Container Repository`. This makes it possible to set up deployment triggers that releases a new version automatically when a service is built. Then we can trigger a build of a specific service version manually to release.
-
-**Note**: It is also possible to create the Azure Container Registry connection as a Docker Hub-connection using the admin password (possible to enable in the Azure portal), but this will make the release pipeline unable to trigger builds automatically and impossible to get a list of image versions to deploy. Not recommended, but a possible gotcha when setting up.
-
+Each input artifact in the release pipeline is added using the artifact type `Build`. This makes the OpenApi specification available for each service and makes it possible to set up deployment triggers that releases a new version automatically when a service is built. Then we can trigger a build of a specific service version manually to release.
 
 # Setup
 Before creating pipelines and tasks, some setup is needed, namely various Service Connections.
