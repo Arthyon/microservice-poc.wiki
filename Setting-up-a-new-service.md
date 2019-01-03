@@ -30,3 +30,10 @@ If you need to expose a port out of the container, you can use the service resou
 
 
 All development-specific settings are set in `values.dev.yml`, for example exposing the node debug port (9229) or specifying which image to use.
+
+## Defining the api
+Before starting the development, the specification should be defined as an openapi-spec. This could be done in the Azure Api Management UI (and then exported) or by hand. 
+
+If done by hand, be aware of some import restrictions [outlined here](https://docs.microsoft.com/en-us/azure/api-management/api-management-api-import-restrictions).
+
+The api specification should be placed in the same folder as the Dockerfile and should be named `api.swagger.json`.
