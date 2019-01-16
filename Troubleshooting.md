@@ -16,6 +16,6 @@ To set up sharing from scratch:
 - Check the Shared-boxes in Docker Shared drive settings
 - You are prompted for a user, enter ip-address\username and the password you chose
 
-After each restart the adapter is usually in a faulty state, so it is necessary to run the powershell command `Set-NetConnectionProfile -InterfaceAlias "<adapter name>" -NetworkCategory Private` where adapter name is the name from the ipconfig-command. For example `vEthernet (DockerNAT)`.
+After each restart the adapter is usually in a faulty state, so it is necessary to run the powershell command `Set-NetConnectionProfile -InterfaceAlias "<adapter name>" -NetworkCategory Private` where adapter name is the name from the ipconfig-command. For example will the command for the adapter `vEthernet (DockerNAT)` be `Set-NetConnectionProfile -InterfaceAlias "vEthernet (DockerNAT)" -NetworkCategory Private`.
 
 May also turn off and on file sharing on the adapter.
