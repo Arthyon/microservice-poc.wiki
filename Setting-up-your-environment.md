@@ -73,7 +73,7 @@ To complete the setup, a few additional steps must be completed. We need to:
 5. Deploy the containers to Kubernetes
 
 ## Connect to Kubernetes
-Run `kubectl config view` to get a list of contexts (i.e. known Kubernetes clusters). You should see an entry called `current-context`. If this is not set to your local cluster, run `kubectl config use-context <clustername>`. 
+Run `kubectl config view` to get a list of contexts (i.e. known Kubernetes clusters). You should see an entry called `current-context`. If you are using Docker for desktop the 'current-context' should be 'docker-for-desktop'. If you're using something else and the 'current-context' is not set to your local cluster, run `kubectl config use-context <clustername>`. 
 
 ## Initialize Helm in local cluster
 Run `helm init` to prepare your cluster for deployments.
