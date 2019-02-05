@@ -39,6 +39,6 @@ You should be able to access the services on `http://localhost:30010` (or the po
 ## Accessing the Kubernetes Dashboard
 
 - Run `kubectl proxy` in a new terminal
-- Visit `http://localhost:8001/api/v1/namespaces/kube-system/services/kubernetes-dashboard/proxy/`
+- Visit `http://localhost:8001/api/v1/namespaces/kube-system/services/https:kubernetes-dashboard:/proxy/`
 
 if this doesn't work, the dashboard is not deployed. Deploy it with `kubectl create -f https://raw.githubusercontent.com/kubernetes/dashboard/master/aio/deploy/recommended/kubernetes-dashboard.yaml`
