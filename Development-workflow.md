@@ -41,4 +41,9 @@ You should be able to access the services on `http://localhost:30010` (or the po
 - Run `kubectl proxy` in a new terminal
 - Visit `http://localhost:8001/api/v1/namespaces/kube-system/services/https:kubernetes-dashboard:/proxy/`
 
-if this doesn't work, the dashboard is not deployed. Deploy it with `kubectl create -f https://raw.githubusercontent.com/kubernetes/dashboard/master/aio/deploy/recommended/kubernetes-dashboard.yaml`
+if this doesn't work, the dashboard is not deployed. 
+
+To deploy the dashboard we need to:
+- Deploy the dashboard: `kubectl create -f https://raw.githubusercontent.com/kubernetes/dashboard/master/aio/deploy/recommended/kubernetes-dashboard.yaml`
+- Create user to access the dashboard: `kubectl create -f https://gist.githubusercontent.com/Arthyon/5163b64c12bb64fefe0768ee8f3751cf/raw/278fa1df759bc7bca508f85387bd31dc13c51fb8/k8s-admin-user`
+- Get the token used to log in: `kubectl -n kube-system describe secret $(kubectl -n kube-system get secret | grep admin-user | awk '{print $1}')`
