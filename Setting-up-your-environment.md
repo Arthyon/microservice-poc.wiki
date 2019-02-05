@@ -47,7 +47,7 @@ Optional extensions (install from inside the editor):
 - `Kubernetes` provides syntax highlighting to kubernetes yaml-files
 - `Swagger Viewer` makes it easy to preview changes to the open api specification files
 
-Since we're using a non-standard naming for cloud dockerfiles, this snippet is added to the workspace settings to get syntax highlighting:
+Since we're using a non-standard naming for cloud dockerfiles, this snippet is added to the workspace settings to get syntax highlighting (File->Preferences->Settings->Workspace Settings tab):
 `
  "files.associations": {
     "Dockerfile-cloud": "dockerfile"
