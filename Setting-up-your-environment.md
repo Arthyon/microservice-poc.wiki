@@ -32,6 +32,8 @@ If you are not using the built in Kubernetes, [Minikube](https://kubernetes.io/d
 
 You do not need a local Tiller-installation.
 
+If you installed Helm from the binary releases you need to add Helm to the system Path (Control Panel->System->Advance system settings->Environment variables). Restart your computer after you've done this to ensure all applications have loaded the recent changes. Run the command "helm help" from cdm or powershell to verify that helm is working.
+
 ## Visual Studio Code
 
 It is of course possible to use any editor, but the debugging capability in this repo is written for VSCode. You have to figure out how to debug node and .Net in docker for your editor of choice.
