@@ -93,9 +93,9 @@ In the root directory run `docker build <path-to-dockerfile> -t microservices/<s
 Note: The name specified by -t must match the image name in the file `Infrastructure/kubernetes/charts/default/values.dev.yaml`. 
 
 ## Deploy to local Kubernetes
-Run `helm install -f Infrastructure/kubernetes/charts/default/values.dev.yaml -f Infrastructure/kubernetes/charts/default/local.yaml ./Infrastructure/kubernetes/charts/default/`
+Run `helm upgrade --install develop -f Infrastructure/kubernetes/charts/default/values.dev.yaml -f Infrastructure/kubernetes/charts/default/local.yaml ./Infrastructure/kubernetes/charts/default/`
 
-You will get a deployment name for this deploy. Make note of this, as it will be used during development. You can also get it by running `helm list` to get a list of all deploys.
+You will get a deployment named `develop` for this deploy. Make note of this, as it will be used during development. You can also get it by running `helm list` to get a list of all deploys.
 
 # Next steps
 Refer to the section [[Development workflow|Development-workflow]] to start developing or [[Architecture overview|Architecture-overview]] for a description of the architecture.
