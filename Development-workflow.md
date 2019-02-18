@@ -17,7 +17,7 @@ You should be able to access the services on `http://localhost:30010` (or the po
 
 - Make your changes
 - `docker build <path-to-dockerfile> -t microservices/<servicename>`
-- `helm upgrade <deployment name> -f Infrastructure/kubernetes/charts/default/values.dev.yaml -f Infrastructure/kubernetes/charts/default/local.yaml ./Infrastructure/kubernetes/charts/default/`
+- `helm upgrade --install develop -f Infrastructure/kubernetes/charts/default/values.dev.yaml -f Infrastructure/kubernetes/charts/default/local.yaml ./Infrastructure/kubernetes/charts/default/`
 
 ## Changing a .Net-service without adding new nuget-packages:
 
@@ -28,13 +28,13 @@ You should be able to access the services on `http://localhost:30010` (or the po
 
 - Make your changes
 - `docker build <path-to-dockerfile> -t microservices/<servicename>`
-- `helm upgrade <deployment name> -f Infrastructure/kubernetes/charts/default/values.dev.yaml -f Infrastructure/kubernetes/charts/default/local.yaml ./Infrastructure/kubernetes/charts/default/`
+- `helm upgrade --install develop -f Infrastructure/kubernetes/charts/default/values.dev.yaml -f Infrastructure/kubernetes/charts/default/local.yaml ./Infrastructure/kubernetes/charts/default/`
 
 ## Adding a new service:
 
 - Add the new service
 - `docker build <path-to-dockerfile> -t microservices/<servicename>`
-- `helm upgrade <deployment name> -f Infrastructure/kubernetes/charts/default/values.dev.yaml -f Infrastructure/kubernetes/charts/default/local.yaml ./Infrastructure/kubernetes/charts/default/`
+- `helm upgrade --install develop -f Infrastructure/kubernetes/charts/default/values.dev.yaml -f Infrastructure/kubernetes/charts/default/local.yaml ./Infrastructure/kubernetes/charts/default/`
 
 ## Accessing the Kubernetes Dashboard
 
