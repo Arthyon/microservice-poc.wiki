@@ -48,7 +48,7 @@ azureSubscriptionEndpoint: "devops-ng-service-platform"
 azureContainerRegistry: "$(registryName)"  
 command: "login"  
 
-The azureSubscriptionEndpoint is our connection name (the one you supplied when you created the Azure Resource Manager connection. The "registryName" is fetched from a linked variable group and injected during pipeline execution. 
+The azureSubscriptionEndpoint is our connection name (the 'Connection Name' you supplied when you created the Azure Resource Manager connection). The "registryName" is fetched from a linked variable group and injected during pipeline execution. 
 
 ### Kubernetes connection
 This is of type `Kubernetes` and is used to run commands against Kubernetes. Follow [this guide](https://medium.com/@marcodesanctis2/a-build-and-release-pipeline-in-vsts-for-docker-and-azure-kubernetes-service-aks-41efc9a0c5c4) to obtain the credentials needed for Kubeconfig-authentication.
