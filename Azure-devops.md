@@ -27,10 +27,14 @@ We must define which build artifacts that should be taken into account during th
 Each input artifact in the release pipeline is added using the artifact type `Build`. This makes the OpenApi specification available for each service and makes it possible to set up deployment triggers that releases a new version automatically when a service is built. Then we can trigger a build of a specific service version manually to release.
 
 # Setup
+Before creating pipelines and tasks, some setup is needed, namely various Service Connections and a variable group.
 
 ## Variable Groups
+Variable group are used to store values that you want to make available across multiple build and release pipelines.
+Variable groups are defined and managed in the Library tab of the Pipelines hub.
 
-Before creating pipelines and tasks, some setup is needed, namely various Service Connections.
+In our setup we have defined the following variables:
+- registryName: The Login server address for our Container registry. 
 
 ## Service connections
 Go to `Project settings -> Pipelines -> Service connections` to register new connections.
