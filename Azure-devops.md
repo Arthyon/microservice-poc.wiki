@@ -44,7 +44,7 @@ This is used to push new images to the container registry, and by Kubernetes to 
 You can se how we are referencing our container registry in Infrastructure/pipelines/azure-pipeline.service.yml: 
 
 ...  
-azureSubscriptionEndpoint: "NG Azure Microservice Poc"  
+azureSubscriptionEndpoint: "devops-ng-service-platform"  
 azureContainerRegistry: "$(registryName)"  
 command: "login"  
 
