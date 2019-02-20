@@ -41,6 +41,15 @@ create a github release.
 This is realized using an `Azure Resource Manager`-connection. Follow the instructions to create a service principal, and scope the access to the resource group where your Azure Container Registry is located.
 This is used to push new images to the container registry, and by Kubernetes to pull them.
 
+You can se how we are referencing our container registry in Infrastructure/pipelines/azure-pipeline.service.yml: 
+
+`# This is the name of a Azure Resource Manager Service Principal`
+`azureSubscriptionEndpoint: "NG Azure Microservice Poc"`
+`azureContainerRegistry: "$(registryName)"`
+`command: "login"`
+
+The azureSubscriptionEndpoint is our connection name (the one you supplied when you created the Azure Resource Manager connection. The "registryName" is fetched from a linked variable group and injected during pipeline execution. 
+
 ### Kubernetes connection
 This is of type `Kubernetes` and is used to run commands against Kubernetes. Follow [this guide](https://medium.com/@marcodesanctis2/a-build-and-release-pipeline-in-vsts-for-docker-and-azure-kubernetes-service-aks-41efc9a0c5c4) to obtain the credentials needed for Kubeconfig-authentication.
 In a nutshell:
