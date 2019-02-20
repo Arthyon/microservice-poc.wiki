@@ -43,10 +43,10 @@ This is used to push new images to the container registry, and by Kubernetes to 
 
 You can se how we are referencing our container registry in Infrastructure/pipelines/azure-pipeline.service.yml: 
 
-`# This is the name of a Azure Resource Manager Service Principal`
-`azureSubscriptionEndpoint: "NG Azure Microservice Poc"`
-`azureContainerRegistry: "$(registryName)"`
-`command: "login"`
+``# This is the name of a Azure Resource Manager Service Principal
+azureSubscriptionEndpoint: "NG Azure Microservice Poc"
+azureContainerRegistry: "$(registryName)"
+command: "login"``
 
 The azureSubscriptionEndpoint is our connection name (the one you supplied when you created the Azure Resource Manager connection. The "registryName" is fetched from a linked variable group and injected during pipeline execution. 
 
