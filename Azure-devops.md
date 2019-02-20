@@ -45,7 +45,9 @@ You can se how we are referencing our container registry in Infrastructure/pipel
 
 ...
 azureSubscriptionEndpoint: "NG Azure Microservice Poc"
+
 azureContainerRegistry: "$(registryName)"
+
 command: "login"
 
 The azureSubscriptionEndpoint is our connection name (the one you supplied when you created the Azure Resource Manager connection. The "registryName" is fetched from a linked variable group and injected during pipeline execution. 
