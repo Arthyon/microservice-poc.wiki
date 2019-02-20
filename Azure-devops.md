@@ -27,6 +27,9 @@ We must define which build artifacts that should be taken into account during th
 Each input artifact in the release pipeline is added using the artifact type `Build`. This makes the OpenApi specification available for each service and makes it possible to set up deployment triggers that releases a new version automatically when a service is built. Then we can trigger a build of a specific service version manually to release.
 
 # Setup
+
+## Variable Groups
+
 Before creating pipelines and tasks, some setup is needed, namely various Service Connections.
 
 ## Service connections
